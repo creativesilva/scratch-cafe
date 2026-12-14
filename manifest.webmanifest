@@ -2,8 +2,8 @@
   "name": "Scratch Cafe — PVHS Culinary Program",
   "short_name": "Scratch Cafe",
   "description": "Pioneer Valley High School's professional culinary program. Order from scratch-made menu items.",
-  "start_url": "/index.html",
-  "scope": "/",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#007474",
@@ -23,13 +23,13 @@
     {
       "name": "View Menu",
       "short_name": "Menu",
-      "url": "/menu.html",
+      "url": "menu.html",
       "description": "Browse the Scratch Cafe menu and place an order"
     },
     {
       "name": "Support the Program",
       "short_name": "Donate",
-      "url": "/support.html",
+      "url": "support.html",
       "description": "Support the Scratch Cafe culinary program"
     }
   ]

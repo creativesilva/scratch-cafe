@@ -1,18 +1,18 @@
-const CACHE_NAME = 'scratch-cafe-v2';
+const CACHE_NAME = 'scratch-cafe-v3';
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/menu.html',
-  '/support.html',
-  '/admin.html',
-  '/manifest.webmanifest',
-  '/images/logo.png',
-  '/images/icon-192.png',
-  '/images/icon-512.png',
-  '/images/banner1.jpg',
-  '/images/banner2.jpg',
-  '/images/graphic.png',
-  '/images/cafe_photo.webp'
+  './',
+  'index.html',
+  'menu.html',
+  'support.html',
+  'admin.html',
+  'manifest.webmanifest',
+  'images/logo.png',
+  'images/icon-192.png',
+  'images/icon-512.png',
+  'images/banner1.jpg',
+  'images/banner2.jpg',
+  'images/graphic.png',
+  'images/cafe_photo.webp'
 ];
 
 self.addEventListener('install', e => {
