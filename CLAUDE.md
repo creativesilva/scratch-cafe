@@ -10,8 +10,8 @@ Source of truth for Claude Code and the R.I.V.A. Scratch Cafe project. Update th
 
 ## Addresses
 
-- **Current:** https://creativesilva.github.io/scratch-cafe/
-- **Planned:** https://cafe.schoolflo.org (custom domain on this repo)
+- **Live:** https://cafe.schoolflo.org (custom domain on this repo, DNS CNAME at GoDaddy)
+- **Old:** https://creativesilva.github.io/scratch-cafe/ redirects to the live address
 - **Repo:** https://github.com/creativesilva/scratch-cafe, branch `main`
 - **Local copy:** `~/RIVA_CODE/scratch-cafe` on RIVA's MacBook Air
 
@@ -84,7 +84,7 @@ Source of truth for Claude Code and the R.I.V.A. Scratch Cafe project. Update th
 - The Latte description uses a word from the banned list. Ask Ms. Montanez before rewording.
 - `.claude/settings.local.json` is committed and should be removed from the repo.
 
-## Move to cafe.schoolflo.org
+## Move to cafe.schoolflo.org (done 2026-12-14)
 
 1. DNS: add a CNAME record, `cafe` pointing to `creativesilva.github.io`.
 2. Repo settings, Pages: set custom domain to `cafe.schoolflo.org`, then turn on Enforce HTTPS.
