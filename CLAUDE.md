@@ -42,6 +42,7 @@ Source of truth for Claude Code and the R.I.V.A. Scratch Cafe project. Update th
 | `manifest.webmanifest` | PWA name, icons, start address, shortcuts |
 | `sw.js` | Service worker: precache list and network-first fetch |
 | `images/` | All images, logos, icons, and the share preview image |
+| `images/menu/` | Menu item photos (full and `-sm` card size) and the logo placeholder |
 
 ## PWA rules
 
@@ -60,6 +61,7 @@ Source of truth for Claude Code and the R.I.V.A. Scratch Cafe project. Update th
 - Use the **Oxford comma**.
 - Never write "shoot," "shooting," "shot," or "shots." Use capture, photo, image, or session.
 - **No student names or personal data** in the repo, the site, or project docs.
+  - Exception: menu photo credits use first name and last initial only ("Photo by Maria S."). All credited students have media approval (confirmed by Mr. Silva 2026-12-15).
 
 ## Content ownership
 
