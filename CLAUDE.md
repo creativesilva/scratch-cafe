@@ -15,6 +15,14 @@ Source of truth for Claude Code and the R.I.V.A. Scratch Cafe project. Update th
 - **Repo:** https://github.com/creativesilva/scratch-cafe, branch `main`
 - **Local copy:** `~/RIVA_CODE/scratch-cafe` on RIVA's MacBook Air
 
+## Sign-in and data
+
+- **Firebase project:** `scratch-cafe` (Blaze plan, linked to My Billing Account, RIVA Monthly budget alert). Database in us-west2, locked by `firebase/firestore.rules`.
+- **Staff sign in with Google** using their @smjuhsd.org account (`signin.html`). Email-link sign-in was dropped because the district filter blocks it.
+- **Who can order:** all PVHS certificated and classified staff on the `allowlist` collection (312). The list lives only in Firebase, never in the repo.
+- **Admins** (`admins` collection): pvscratchcafe@gmail.com, csilva@smjuhsd.org, creativesilva1@gmail.com.
+- Auth emails send from schoolflo.org (SPF and DKIM records at GoDaddy).
+
 ## Stack
 
 - Static HTML, CSS, and vanilla JS. **No frameworks or build tools** unless Mr. Silva asks.
@@ -77,7 +85,7 @@ Source of truth for Claude Code and the R.I.V.A. Scratch Cafe project. Update th
 ## Known issues and backlog
 
 - **Admin hours are saved only in the admin's own browser** (localStorage). Customers never see the edits. Needs a shared store.
-- **Admin password is in the page source** and visible to anyone.
+- **Admin password is in the page source** and visible to anyone. To be replaced by the Google-only admin dashboard.
 - **Order deadline conflict:** the home page says same day before 8:00 AM, but the date picker blocks same day orders. Confirm the rule with Ms. Montanez.
 - Date picker minimum uses UTC, so in the late afternoon it can skip a day.
 - Em dashes remain in the app name, footers, and error messages.
