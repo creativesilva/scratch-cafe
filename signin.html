@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sign In | Scratch Cafe</title>
+<meta name="theme-color" content="#007474">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#007474;--teal-deep:#005757;--orange:#FF6B2B;
+  --gray-500:#9E9E9E;--gray-600:#757575;--gray-800:#424242;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 18px;color:#111;
+  background:linear-gradient(160deg,#003d3d 0%,#007474 55%,#0a8f8f 100%);-webkit-font-smoothing:antialiased}
+.card{width:100%;max-width:400px;background:rgba(255,255,255,0.9);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);
+  border:1px solid rgba(255,255,255,0.7);border-radius:22px;padding:32px 24px 26px;box-shadow:0 20px 60px rgba(0,0,0,0.25);text-align:center}
+.logo{width:72px;height:72px;object-fit:contain;margin:0 auto 12px;display:block}
+h1{font-family:'Cinzel',Georgia,serif;font-size:20px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase}
+.sub{font-size:14px;color:var(--gray-600);margin:8px 0 24px;line-height:1.5}
+label{display:block;text-align:left;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--gray-800);margin-bottom:8px}
+input{width:100%;font:inherit;font-size:17px;padding:14px 16px;border:1.5px solid rgba(0,0,0,0.15);border-radius:12px;background:#fff;outline:none}
+input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(0,116,116,0.12)}
+.btn{width:100%;margin-top:14px;font:inherit;font-size:16px;font-weight:700;padding:15px;border:none;border-radius:12px;cursor:pointer;background:var(--teal);color:#fff;transition:background .15s}
+.btn:hover{background:var(--teal-deep)}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.msg{margin-top:18px;font-size:14px;line-height:1.5;padding:12px 14px;border-radius:12px;display:none;text-align:left}
+.msg.ok{display:block;background:rgba(0,116,116,0.08);color:var(--teal-deep)}
+.msg.err{display:block;background:rgba(255,107,43,0.1);color:#B23C00}
+.hidden{display:none}
+.fine{margin-top:22px;font-size:12px;color:var(--gray-500);line-height:1.5}
+.fine a{color:var(--teal)}
+.who{font-weight:700;color:var(--teal-deep);word-break:break-all}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="images/logo-teal.png" alt="Scratch Cafe logo">
+  <h1>Scratch Cafe</h1>
+
+  <!-- Step 1: enter email -->
+  <section id="stepEmail">
+    <p class="sub">PVHS staff sign in with your school email. We will send you a sign-in link.</p>
+    <form id="emailForm" novalidate>
+      <label for="email">School email</label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@smjuhsd.org" required>
+      <button class="btn" id="sendBtn" type="submit">Email me a sign-in link</button>
+    </form>
+  </section>
+
+  <!-- Step 2: link sent -->
+  <section id="stepSent" class="hidden">
+    <p class="sub">Check your school inbox for a message from Scratch Cafe. Tap the link to finish signing in.</p>
+    <p class="sub">Sent to <span class="who" id="sentTo"></span></p>
+    <p class="sub">Don't see it in a few minutes? Check your Junk Email folder.</p>
+    <button class="btn ghost" id="restartBtn" type="button">Use a different email</button>
+  </section>
+
+  <!-- Step 3: confirm email when the link is opened on another device -->
+  <section id="stepConfirm" class="hidden">
+    <p class="sub">Please confirm your school email to finish signing in.</p>
+    <form id="confirmForm" novalidate>
+      <label for="confirmEmail">School email</label>
+      <input id="confirmEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@smjuhsd.org" required>
+      <button class="btn" type="submit">Finish signing in</button>
+    </form>
+  </section>
+
+  <!-- Step 4: signed in -->
+  <section id="stepDone" class="hidden">
+    <p class="sub">You're signed in as <span class="who" id="doneEmail"></span>.</p>
+    <a class="btn" style="display:block;text-decoration:none" href="menu.html">Go to the menu</a>
+    <button class="btn ghost" id="signOutBtn" type="button">Sign out</button>
+  </section>
+
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+  <p class="fine">For PVHS staff only. Questions? Email <a href="mailto:pvscratchcafe@gmail.com">pvscratchcafe@gmail.com</a>.</p>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const KEY = "scratchCafeSignInEmail";
+const $ = id => document.getElementById(id);
+const steps = ["stepEmail", "stepSent", "stepConfirm", "stepDone"];
+
+function show(step) { steps.forEach(s => $(s).classList.toggle("hidden", s !== step)); }
+function say(text, kind) { const m = $("msg"); m.textContent = text || ""; m.className = "msg" + (text ? " " + kind : ""); }
+function clean(v) { return (v || "").trim().toLowerCase(); }
+function looksLikeEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+function store(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+function recall() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+function forget() { try { localStorage.removeItem(KEY); } catch (e) {} }
+
+// The link brings people back to this same page.
+const actionCodeSettings = { url: location.origin + location.pathname, handleCodeInApp: true };
+
+// Step 1: send the link.
+$("emailForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = clean($("email").value);
+  if (!looksLikeEmail(email)) { say("Please enter your full school email.", "err"); return; }
+  const btn = $("sendBtn");
+  btn.disabled = true; btn.textContent = "Sending...";
+  say("");
+  try {
+    await sendSignInLinkToEmail(auth, email, actionCodeSettings);
+    store(email);
+    $("sentTo").textContent = email;
+    show("stepSent");
+  } catch (err) {
+    console.error(err);
+    say("We couldn't send the link. Please check your email and try again.", "err");
+  } finally {
+    btn.disabled = false; btn.textContent = "Email me a sign-in link";
+  }
+});
+
+$("restartBtn").addEventListener("click", () => { forget(); say(""); show("stepEmail"); });
+
+// Step 3: finish when the link is opened.
+async function finish(email) {
+  say("Signing you in...", "ok");
+  try {
+    await signInWithEmailLink(auth, email, location.href);
+    forget();
+    history.replaceState(null, "", location.pathname);
+  } catch (err) {
+    console.error(err);
+    say("This sign-in link has expired or was already used. Please request a new one.", "err");
+    show("stepEmail");
+  }
+}
+
+if (isSignInWithEmailLink(auth, location.href)) {
+  const saved = recall();
+  if (saved) finish(saved);
+  else show("stepConfirm");
+}
+
+$("confirmForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = clean($("confirmEmail").value);
+  if (!looksLikeEmail(email)) { say("Please enter your full school email.", "err"); return; }
+  finish(email);
+});
+
+// Step 4: check the staff list and save the profile.
+onAuthStateChanged(auth, async (user) => {
+  if (!user) return;
+  const email = clean(user.email);
+  try {
+    const listed = await getDoc(doc(db, "allowlist", email));
+    if (!listed.exists()) {
+      await signOut(auth);
+      say("This email isn't on the PVHS staff list. If you think that's a mistake, email pvscratchcafe@gmail.com.", "err");
+      show("stepEmail");
+      return;
+    }
+    await setDoc(doc(db, "users", user.uid), {
+      email,
+      group: listed.data().group || "",
+      lastSignIn: serverTimestamp()
+    }, { merge: true });
+    $("doneEmail").textContent = email;
+    say("");
+    show("stepDone");
+  } catch (err) {
+    console.error(err);
+    say("Something went wrong checking your account. Please try again.", "err");
+  }
+});
+
+$("signOutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+  say("You're signed out.", "ok");
+  show("stepEmail");
+});
+</script>
+</body>
+</html>
