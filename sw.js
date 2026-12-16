@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scratch-cafe-v5';
+const CACHE_NAME = 'scratch-cafe-v6';
 const ASSETS = [
   './',
   'index.html',
